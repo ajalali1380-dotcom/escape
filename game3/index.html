@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>عمارت ارغوان: شبِ واپسین</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d0a14;
+  --night2:#181226;
+  --brass:#c9a45c;
+  --brass-dim:#7d6739;
+  --paper:#efe6d0;
+  --crimson:#a13a49;
+  --teal:#3aa6a0;
+  --ink:#251c12;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:radial-gradient(ellipse at 50% -10%, #241b3a 0%, var(--night) 60%);
+  color:var(--paper);min-height:100vh;line-height:1.9;
+}
+.screen{display:none;min-height:100vh;padding:20px 14px 70px;max-width:820px;margin:0 auto}
+.screen.active{display:block;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+h1.title{font-family:'Gulzar',serif;font-size:clamp(2rem,7vw,3.2rem);text-align:center;color:var(--brass);text-shadow:0 0 28px rgba(201,164,92,.35);line-height:2.4;margin-top:18px}
+.subtitle{text-align:center;color:#b9a8d4;font-size:.92rem}
+.ornament{text-align:center;color:var(--brass-dim);margin:10px 0;letter-spacing:8px;user-select:none}
+
+.card{background:linear-gradient(160deg,var(--night2),#130e20);border:1px solid rgba(201,164,92,.32);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 10px 36px rgba(0,0,0,.5)}
+.story{font-size:1rem;color:#ded2ef;text-align:justify}
+.story b{color:var(--brass)}
+.howto{font-size:.9rem;color:#b9a8d4}
+.howto li{margin:7px 18px 7px 0}
+
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:540px){.roles{grid-template-columns:1fr}}
+.role-btn{background:linear-gradient(160deg,#241b3d,#161023);border:1.5px solid var(--brass-dim);border-radius:14px;color:var(--paper);padding:20px 14px;cursor:pointer;text-align:center;font-family:inherit;font-size:1rem;transition:.15s}
+.role-btn:hover,.role-btn:focus-visible{transform:translateY(-3px);border-color:var(--brass);box-shadow:0 0 24px rgba(201,164,92,.25);outline:none}
+.role-btn .icon{font-size:2.3rem;display:block;margin-bottom:6px}
+.role-btn .name{font-weight:800;font-size:1.15rem;color:var(--brass)}
+.role-btn .desc{font-size:.83rem;color:#b9a8d4;margin-top:5px;line-height:1.7}
+
+.btn{font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer;border-radius:10px;padding:11px 20px;border:none;transition:.15s}
+.btn-gold{background:linear-gradient(160deg,#d9b56b,#b08c45);color:var(--ink)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(201,164,92,.35)}
+.btn-ghost{background:transparent;border:1.5px solid var(--brass-dim);color:var(--brass)}
+.btn-ghost:hover{border-color:var(--brass)}
+.btn-sm{padding:7px 13px;font-size:.83rem}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ---------- HUD کاوشگر ---------- */
+.hud{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;background:rgba(13,10,20,.93);backdrop-filter:blur(6px);border:1px solid rgba(201,164,92,.3);border-radius:12px;padding:9px 14px;margin-bottom:12px}
+.hud .stage-name{font-weight:600;color:var(--brass);font-size:.92rem}
+.timer{font-weight:800;font-size:1.25rem;letter-spacing:2px;text-shadow:0 0 14px rgba(201,164,92,.6);animation:flicker 3.4s infinite}
+.timer.danger{color:#ff8a8a;text-shadow:0 0 14px rgba(255,80,80,.7)}
+@keyframes flicker{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.84}52%{opacity:1}76%{opacity:.92}78%{opacity:1}}
+
+.progress{display:flex;gap:8px;justify-content:center;margin:2px 0 14px}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--brass-dim);transition:.3s}
+.dot.done{background:var(--brass);box-shadow:0 0 10px rgba(201,164,92,.7);border-color:var(--brass)}
+.dot.current{border-color:var(--teal);box-shadow:0 0 8px rgba(58,166,160,.7)}
+
+h2.room-title{font-family:'Gulzar',serif;color:var(--brass);font-size:1.7rem;text-align:center;line-height:2.4;margin-bottom:2px}
+.room-desc{color:#cfc2e6;font-size:.92rem;text-align:justify;margin-bottom:12px}
+
+/* ---------- صحنه و چراغ‌قوه ---------- */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(201,164,92,.35);min-height:340px;touch-action:none}
+.scene-bg{position:absolute;inset:0}
+.scene .hotspot{position:absolute;background:none;border:none;cursor:pointer;font-size:2.2rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7));transition:transform .15s;padding:6px;font-family:inherit;color:var(--paper)}
+.scene .hotspot:hover,.scene .hotspot:focus-visible{transform:scale(1.15);outline:none}
+.scene .hotspot .tag{display:block;font-size:.62rem;color:#cdbf9f;text-shadow:0 1px 3px #000;margin-top:-4px}
+.darkness{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle 120px at var(--lx,50%) var(--ly,55%), rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 55%, rgba(4,3,8,.985) 100%)}
+.scene-hint{font-size:.78rem;color:#8d7fae;text-align:center;margin-top:8px}
+
+/* ---------- مودال جزئیات ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(8,6,13,.88);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+.modal-back.show{display:flex}
+.modal{max-width:460px;width:100%;max-height:88vh;overflow-y:auto}
+.modal h3{color:var(--brass);font-size:1.2rem;margin-bottom:8px;text-align:center}
+.modal .close-x{position:absolute;top:10px;left:14px;background:none;border:none;color:#9a8cba;font-size:1.5rem;cursor:pointer}
+.detail-visual{background:#080611;border:1px dashed rgba(201,164,92,.4);border-radius:12px;padding:18px;margin:10px 0;text-align:center;font-size:1.05rem;color:#ded2ef}
+.detail-visual .big{font-size:1.9rem;letter-spacing:8px;line-height:2.2}
+.scratch{font-family:monospace;font-size:1.5rem;letter-spacing:3px;color:#cdbf9f;direction:ltr;display:inline-block}
+
+/* ---------- قفل چرخ‌دنده‌ای ---------- */
+.dial-lock{display:flex;justify-content:center;gap:14px;margin:14px 0;direction:ltr}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dial .num{width:62px;height:70px;background:linear-gradient(180deg,#2a2046,#15102a);border:2px solid var(--brass-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:var(--brass);box-shadow:inset 0 4px 10px rgba(0,0,0,.6)}
+.dial button{width:62px;background:#241b3d;border:1px solid var(--brass-dim);color:var(--brass);border-radius:8px;font-size:1rem;padding:5px;cursor:pointer}
+.dial button:hover{border-color:var(--brass)}
+
+/* ---------- پیانو ---------- */
+.piano{display:flex;justify-content:center;gap:5px;direction:ltr;margin:12px 0;flex-wrap:wrap}
+.pkey{width:46px;height:120px;background:linear-gradient(180deg,#f4ecd8,#d8cba8);border:1px solid #6b5a35;border-radius:0 0 8px 8px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:#564625;font-size:1rem;font-family:inherit;transition:.08s}
+.pkey:active,.pkey.lit{background:linear-gradient(180deg,#ffe9b0,#e0b969);transform:translateY(3px)}
+.seq-display{text-align:center;font-size:1.35rem;letter-spacing:5px;color:var(--brass);min-height:32px;margin-top:6px}
+
+/* ---------- حلقه‌های برج فلکی ---------- */
+.rings{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ring{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ring .face{width:88px;height:56px;background:radial-gradient(circle,#241b3d,#120d22);border:2px solid var(--brass-dim);border-radius:30px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--brass);font-size:1rem}
+.ring .rbtns{display:flex;gap:6px}
+.ring button{background:#241b3d;border:1px solid var(--brass-dim);color:var(--brass);border-radius:8px;padding:4px 12px;cursor:pointer;font-size:.95rem}
+.ring .rlabel{font-size:.72rem;color:#8d7fae}
+
+/* ---------- ساعت نهایی ---------- */
+.clock-set{display:flex;justify-content:center;align-items:center;gap:22px;margin:14px 0;flex-wrap:wrap}
+.aclock{width:130px;height:130px;border-radius:50%;border:4px solid var(--brass);position:relative;background:radial-gradient(circle,#f5edd9,#d6c69e);box-shadow:inset 0 0 16px rgba(0,0,0,.4)}
+.aclock::after{content:'';position:absolute;width:8px;height:8px;background:var(--ink);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ahand{position:absolute;left:calc(50% - 2.5px);bottom:50%;transform-origin:bottom center;background:var(--ink);border-radius:3px;transition:transform .25s}
+.ahand.h{width:5px;height:32px}
+.ahand.m{width:3px;height:46px}
+.tsetters{display:flex;gap:14px}
+.tset{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tset .num{font-size:1.5rem;font-weight:800;color:var(--brass);min-width:46px;text-align:center}
+.tset button{background:#241b3d;border:1px solid var(--brass-dim);color:var(--brass);border-radius:8px;padding:4px 14px;cursor:pointer}
+.tset .rlabel{font-size:.72rem;color:#8d7fae}
+
+/* ---------- اینونتوری ---------- */
+.inventory{position:sticky;bottom:8px;z-index:15;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.inv-item{background:rgba(24,18,38,.95);border:1.5px solid var(--brass);border-radius:10px;color:var(--paper);padding:7px 13px;font-size:.85rem;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.inv-item:hover{background:#2a2046}
+.inv-new{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+.answer-row{display:flex;gap:10px;margin-top:12px}
+.answer-input{flex:1;font-family:inherit;font-size:1.15rem;text-align:center;letter-spacing:3px;background:#080611;border:1.5px solid var(--brass-dim);border-radius:10px;color:var(--paper);padding:11px}
+.answer-input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 12px rgba(201,164,92,.3)}
+.feedback{min-height:26px;text-align:center;font-weight:600;margin-top:8px;font-size:.92rem}
+.feedback.ok{color:#8fe3b0}
+.feedback.bad{color:#ff9a9a;animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.hint-box{background:rgba(58,166,160,.08);border:1px solid rgba(58,166,160,.4);border-radius:10px;padding:11px 15px;margin-top:10px;font-size:.87rem;color:#a8e0dc;display:none}
+
+/* ---------- کنسول کتابدار ---------- */
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap;justify-content:center}
+.tab-btn{font-family:inherit;background:#181226;border:1.5px solid var(--brass-dim);color:#b9a8d4;border-radius:10px;padding:9px 14px;cursor:pointer;font-size:.88rem;font-weight:600}
+.tab-btn.active{background:linear-gradient(160deg,#d9b56b,#b08c45);color:var(--ink);border-color:var(--brass)}
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn .35s}
+
+/* چرخ رمز */
+.wheel-wrap{position:relative;width:300px;height:300px;margin:14px auto}
+.wheel{position:absolute;inset:0;border-radius:50%;border:3px solid var(--brass);background:radial-gradient(circle,#1c1530,#0e0a1a)}
+.wheel.inner{inset:52px;border-color:var(--brass-dim);background:radial-gradient(circle,#241b3d,#130e22);transition:transform .35s ease}
+.wheel span{position:absolute;top:6px;left:50%;width:34px;margin-left:-17px;text-align:center;font-size:1.25rem;transform-origin:50% calc(150px - 6px)}
+.wheel.inner span{transform-origin:50% calc(98px - 4px);top:4px;font-weight:800;color:var(--brass);font-size:1.05rem}
+.wheel-pointer{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:1.3rem;color:var(--crimson);z-index:3}
+.wheel-controls{display:flex;justify-content:center;gap:10px;margin-top:8px;align-items:center}
+.align-readout{text-align:center;color:#b9a8d4;font-size:.9rem;margin-top:8px}
+.secret-msg{display:none;background:rgba(201,164,92,.1);border:1px solid var(--brass);border-radius:10px;padding:13px;margin-top:12px;text-align:center;color:var(--brass);font-weight:600;animation:fadeIn .8s}
+.secret-msg.show{display:block}
+
+/* موج‌یاب */
+.tuner{background:#080611;border:1px solid var(--brass-dim);border-radius:12px;padding:18px;margin-top:12px}
+.freq-display{font-family:monospace;direction:ltr;text-align:center;font-size:2.2rem;color:#7ef0c0;text-shadow:0 0 14px rgba(126,240,192,.5);background:#031008;border-radius:8px;padding:6px;margin-bottom:14px;border:1px solid #1e4a35}
+input[type=range]{width:100%;accent-color:var(--brass);height:30px}
+.tuner-lines{margin-top:12px;min-height:30px}
+.tuner-line{display:none;color:#7ef0c0;font-size:.95rem;text-align:center;padding:6px;border-top:1px dashed #1e4a35}
+.tuner-line.show{display:block;animation:fadeIn .6s}
+.static-noise{text-align:center;color:#3d5a4c;font-size:.85rem;padding:6px}
+
+/* نقشه ستاره */
+.starmap{background:radial-gradient(ellipse at 50% 30%,#101a33,#070b18);border:2px solid var(--brass-dim);border-radius:14px;padding:14px;margin-top:12px}
+.smap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;direction:rtl}
+.smap-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:1.25rem;background:rgba(255,255,255,.02);border:1px solid rgba(120,140,200,.15);cursor:pointer;color:#9db4e8;position:relative;font-family:inherit}
+.smap-cell:hover{background:rgba(120,140,200,.12)}
+.smap-cell.lbl{background:none;border:none;cursor:default;color:#5e6c96;font-size:.85rem;font-weight:700}
+.smap-cell.sel{background:rgba(201,164,92,.25);border-color:var(--brass);box-shadow:0 0 12px rgba(201,164,92,.5)}
+.smap-cell .ord{position:absolute;top:2px;right:5px;font-size:.62rem;color:var(--brass)}
+.smap-status{text-align:center;font-size:.88rem;color:#9db4e8;margin-top:10px;min-height:26px}
+
+/* دفتر */
+.book-shell{background:var(--paper);color:var(--ink);border-radius:12px;padding:22px 18px;background-image:repeating-linear-gradient(0deg,rgba(43,33,24,.03) 0 2px,transparent 2px 4px);border:8px solid #4a3322;margin-top:12px}
+.book-shell h3{font-family:'Gulzar',serif;color:#6e4a23;text-align:center;font-size:1.5rem;line-height:2.2;margin-bottom:6px}
+.book-shell p{text-align:justify;font-size:.93rem}
+.poem{font-family:'Gulzar',serif;font-size:1.1rem;line-height:2.6;text-align:center;color:#4a3322}
+.frame{border:2px double #6e4a23;border-radius:10px;padding:13px;margin-top:12px}
+table.cipher{width:100%;border-collapse:collapse;margin:8px 0;font-size:1rem}
+table.cipher td,table.cipher th{border:1px solid #6e4a23;padding:7px;text-align:center}
+table.cipher th{background:rgba(110,74,35,.12)}
+.warning{font-size:.8rem;color:var(--crimson);text-align:center;margin-top:8px}
+
+.center{text-align:center}
+.big-emoji{font-size:3.6rem;text-align:center;margin:14px 0}
+.result-time{font-size:1.4rem;color:var(--brass);font-weight:800;text-align:center;margin:8px 0}
+
+/* ---------- حالت ترسناک ---------- */
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(10,2,6,.55) 100%)}
+.blackout{position:fixed;inset:0;background:#020104;z-index:55;display:none;align-items:center;justify-content:center;flex-direction:column}
+.blackout.show{display:flex;animation:fadeIn .12s}
+.whisper{font-family:'Gulzar',serif;color:#6b1320;font-size:1.6rem;text-shadow:0 0 18px rgba(160,20,40,.8);animation:wpulse 1.6s infinite}
+@keyframes wpulse{0%,100%{opacity:.35}50%{opacity:1}}
+.ghost{position:absolute;font-size:3rem;z-index:6;pointer-events:none;opacity:0;filter:blur(1px) drop-shadow(0 0 14px rgba(150,20,40,.9))}
+.ghost.show{animation:ghostIn .85s ease}
+@keyframes ghostIn{0%{opacity:0;transform:scale(.6)}25%{opacity:.85}100%{opacity:0;transform:scale(1.25) translateY(-16px)}}
+.timer.glitch{animation:glitch .4s steps(2) 3}
+@keyframes glitch{0%{transform:translateX(0);color:#ff3b5c}50%{transform:translateX(-3px) skewX(8deg)}100%{transform:translateX(2px)}}
+.curse-toast{position:fixed;top:64px;right:50%;transform:translateX(50%);z-index:65;background:rgba(40,5,12,.95);border:1px solid #8e2f3c;color:#ff9aa8;border-radius:10px;padding:9px 18px;font-size:.9rem;display:none;box-shadow:0 0 24px rgba(140,20,40,.5)}
+.curse-toast.show{display:block;animation:fadeIn .3s}
+
+/* ---------- آینه‌ها ---------- */
+.mirrors{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.mirror{width:150px;min-height:200px;border:6px solid #6b5a35;border-radius:80px 80px 12px 12px;background:linear-gradient(160deg,#2c3a4a 0%,#0f1620 55%,#1a2430 100%);position:relative;padding:18px 8px 12px;text-align:center;box-shadow:inset 0 0 30px rgba(0,0,0,.7),0 6px 20px rgba(0,0,0,.5)}
+.mirror .mtxt{font-family:'Gulzar',serif;color:#8fa8c4;font-size:1.05rem;transform:scaleX(-1);display:inline-block;line-height:2.4;opacity:.85}
+.mirror.cracked{background:linear-gradient(160deg,#1a1015,#0a0508)}
+.mirror.cracked::before{content:'🕸';position:absolute;top:8px;left:10px;font-size:1.4rem;opacity:.6}
+.mcandles{display:flex;justify-content:center;gap:4px;margin-top:12px}
+.mcandle{background:none;border:none;font-size:1.3rem;cursor:pointer;padding:2px;transition:.15s;filter:drop-shadow(0 0 6px rgba(255,180,80,.7))}
+.mcandle.off{filter:grayscale(1) brightness(.45)}
+.mcandle:hover{transform:scale(1.2)}
+.keypad{display:none;margin-top:12px}
+.keypad.show{display:block;animation:fadeIn .5s}
+
+/* ---------- نواگردان ---------- */
+.turntable{background:#080611;border:1px solid var(--brass-dim);border-radius:12px;padding:18px;margin-top:12px;text-align:center}
+.tt-disc{width:140px;height:140px;border-radius:50%;margin:0 auto 14px;background:repeating-radial-gradient(circle,#0a0a0c 0 3px,#16161a 3px 6px);border:4px solid #2a2046;position:relative}
+.tt-disc::after{content:'';position:absolute;inset:42%;border-radius:50%;background:var(--crimson)}
+.tt-disc.spin{animation:ttspin 2.4s linear infinite}
+.tt-disc.spin.rev{animation-direction:reverse}
+@keyframes ttspin{to{transform:rotate(360deg)}}
+.tt-row{display:flex;justify-content:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.tt-opt{font-family:inherit;background:#181226;border:1.5px solid var(--brass-dim);color:#b9a8d4;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:.9rem}
+.tt-opt.on{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.tt-out{min-height:54px;margin-top:10px;font-size:.92rem;color:#7ef0c0;border-top:1px dashed #1e4a35;padding-top:10px}
+.tt-garble{color:#3d5a4c;letter-spacing:2px}
+
+/* ---------- دستبند حروف ---------- */
+.letters-bar{text-align:center;margin-top:14px;font-size:.82rem;color:#9a8cba}
+.letters-bar .glyph{display:inline-block;background:#080611;border:1px solid var(--brass);border-radius:8px;color:var(--brass);font-weight:800;font-size:1.2rem;width:40px;height:40px;line-height:40px;margin:0 3px}
+
+.sound-toggle{position:fixed;bottom:14px;left:14px;z-index:30;background:rgba(24,18,38,.9);border:1px solid var(--brass-dim);color:var(--brass);border-radius:50%;width:46px;height:46px;font-size:1.2rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ============ شروع ============ -->
+<section class="screen active" id="screen-intro">
+  <h1 class="title">عمارت ارغوان: شبِ واپسین</h1>
+  <p class="subtitle">اتاق فرار دونفره — درجه سختی: کابوس 💀 — حالت ترسناک</p>
+  <div class="ornament">❖ ❖ ❖</div>
+
+  <div class="card">
+    <p class="story">
+      یک سال از فرارتان گذشته؛ اما عمارت رهایتان نکرده است. هر شب خوابِ <b>زیرزمینِ ممنوعه</b> را می‌بینید.
+      این‌بار به اختیار برگشته‌اید: کاوشگر از دریچه‌ی زغال‌دانی پایین می‌رود و کتابدار در رصدخانه‌ی متروک شهر،
+      پشت <b>کنسول رمزگشای خاندان ارغوان</b> می‌نشیند — دستگاهی با چرخ رمز، موج‌یاب، نقشه‌ی فلک و نواگردانِ صفحه‌های مردگان.
+      هیچ‌کدام به‌تنهایی هیچ‌اید؛ آنچه کاوشگر می‌یابد باید روی کنسول تنظیم شود، و آنچه کنسول آشکار می‌کند
+      تنها به دست کاوشگر به کار می‌آید. <b>۹۰ دقیقه</b> تا سپیده‌دم مانده است — و این‌بار، عمارت هم بازی می‌کند: چراغ‌ها گاه می‌میرند، چیزی در تاریکی نفس می‌کشد، و هر پاسخِ غلط، یک دقیقه از عمرتان می‌خورَد.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--brass);margin-bottom:8px">📞 قانون بازی</h3>
+    <ul class="howto">
+      <li>هر دو نفر همین لینک را روی دستگاه خودتان باز کنید و تماس صوتی بگیرید.</li>
+      <li><b>صفحه‌هایتان را به هم نشان ندهید</b> — فقط با کلام.</li>
+      <li>هیچ معمایی یک‌طرفه نیست: هر دو باید هم‌زمان دست‌به‌کار باشید.</li>
+      <li>بعضی چیزها فقط برای گمراه کردن شماست. به همه‌چیز شک کنید.</li>
+      <li>راهنمایی‌ها ۴ دقیقه و هر پاسخِ غلط ۱ دقیقه از وقتتان می‌خورد.</li>
+      <li>این بازی صدا و تصویرهای ناگهانی دارد؛ هدفون و دلِ قوی توصیه می‌شود. 🎧</li>
+    </ul>
+  </div>
+
+  <div class="roles">
+    <button class="role-btn" onclick="startP1()">
+      <span class="icon">🔦</span>
+      <span class="name">کاوشگر</span>
+      <span class="desc">با چراغ‌قوه در تاریکی زیرزمین می‌گردم؛ اشیا و قفل‌ها دست من است.</span>
+    </button>
+    <button class="role-btn" onclick="startP2()">
+      <span class="icon">🎛</span>
+      <span class="name">رمزگشا</span>
+      <span class="desc">پشت کنسول نشسته‌ام؛ چرخ رمز، موج‌یاب، نقشه‌ی فلک و نواگردان را من کار می‌اندازم.</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ کاوشگر ============ -->
+<section class="screen" id="screen-p1">
+  <div class="hud">
+    <span class="stage-name" id="hud-stage">زیرزمین تاریک</span>
+    <span class="timer" id="timer">۹۰:۰۰</span>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <!-- فصل ۱: اتاق تاریک -->
+  <div class="stage" id="stage-1">
+    <h2 class="room-title">زیرزمینِ تاریک</h2>
+    <p class="room-desc">از دریچه پایین می‌پری و چراغ‌قوه‌ات تنها چیزی است که داری. انگشتت (یا موس) را روی تاریکی بکش تا نور بچرخد. هر چیزی که پیدا کردی، دقیق برای رمزگشا توصیف کن.</p>
+    <div class="scene" id="scene-1">
+      <div class="scene-bg" style="background:linear-gradient(180deg,#1a1326 0%,#0c0815 60%,#070510 100%)"></div>
+      <button class="hotspot" style="top:8%;right:12%" onclick="openDetail('painting')">🖼<span class="tag">تابلو</span></button>
+      <button class="hotspot" style="top:14%;left:14%" onclick="openDetail('candle')">🕯<span class="tag">شمعدان</span></button>
+      <button class="hotspot" style="bottom:14%;right:38%" onclick="openDetail('rug')">🧶<span class="tag">فرش کهنه</span></button>
+      <button class="hotspot" style="bottom:30%;left:10%" onclick="openDetail('chest')">🗃<span class="tag">صندوق</span></button>
+      <button class="hotspot" style="top:44%;right:6%" onclick="openDetail('wall')">🧱<span class="tag">دیوار</span></button>
+      <button class="hotspot" style="bottom:8%;left:42%" onclick="openDetail('rat')">🐀<span class="tag">؟</span></button>
+      <button class="hotspot" id="door-1" style="top:38%;left:44%;display:none" onclick="openDetail('door1')">🚪<span class="tag">درِ آهنی</span></button>
+      <div class="darkness" id="dark-1"></div>
+    </div>
+    <p class="scene-hint">💡 نور را همه‌جا بچرخان؛ بعضی چیزها در گوشه‌ها پنهان‌اند</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="showHint(1)">💡 راهنمایی (۴− دقیقه)</button>
+    <div class="hint-box" id="hint-1">روی فرش چیزی نوشته که رمزگشا باید روی «چرخ رمز» کنسولش تنظیم کند. خط‌های روی دیوار را هم بشمار و نگه دار — چرخ رمز می‌گوید با آن‌ها چه کنی. شمعدان و موش فقط وقت تلف کردن‌اند!</div>
+  </div>
+
+  <!-- فصل ۲: تالار نوا -->
+  <div class="stage" id="stage-2" style="display:none">
+    <h2 class="room-title">تالار نوا</h2>
+    <p class="room-desc">پشت درِ آهنی، تالاری با پیانوی دیواری هشت‌کلیده است. سازها اینجا زبانِ قفل‌اند. باز هم بگرد؛ پلاکی برنجی باید جایی باشد.</p>
+    <div class="scene" id="scene-2" style="min-height:230px">
+      <div class="scene-bg" style="background:linear-gradient(180deg,#231a38 0%,#120d20 70%)"></div>
+      <button class="hotspot" style="top:12%;right:10%" onclick="openDetail('plaque')">⚜<span class="tag">پلاک برنجی</span></button>
+      <button class="hotspot" style="top:14%;left:12%" onclick="openDetail('gramophone')">📻<span class="tag">گرامافون</span></button>
+      <button class="hotspot" style="bottom:18%;right:42%" onclick="openDetail('sheet')">📜<span class="tag">نُت پاره</span></button>
+    </div>
+    <div class="card">
+      <p style="font-size:.88rem;color:#b9a8d4;text-align:center;margin-bottom:6px">پیانوی دیواری — کلیدها از چپ شماره ۱ تا ۸</p>
+      <div class="piano" id="piano"></div>
+      <div class="seq-display" id="piano-seq"></div>
+      <div class="feedback" id="fb-2"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="showHint(2)">💡 راهنمایی (۴− دقیقه)</button>
+    <div class="hint-box" id="hint-2">پلاک سه بسامد می‌گوید — اما با حساب: ۴۴×۱۰، ۲×۳۳۰، ۱۱۰۰÷۲. رمزگشا باید «موج‌یاب» کنسول را دقیقاً روی هرکدام تنظیم کند تا شماره‌ی کلیدش پیدا شود. اما ترتیب نواختن، ترتیبِ پلاک نیست — جمله‌ی آخر پلاک را دوباره بخوان: «از بم به زیر» یعنی از بسامد کم به زیاد.</div>
+  </div>
+
+  <!-- فصل ۳: اتاق فلک -->
+  <div class="stage" id="stage-3" style="display:none">
+    <h2 class="room-title">اتاقِ فلک</h2>
+    <p class="room-desc">سقف این اتاق نقاشیِ آسمان شب است و دری سنگی با چهار حلقه‌ی چرخان که نام برج‌های فلکی رویشان حک شده. نیم‌نقشه‌ای که از صندوق برداشتی، حالا به کار می‌آید — مختصاتش را برای رمزگشا بخوان تا روی «نقشه‌ی فلک» کنسولش پیاده کند.</p>
+    <div class="card">
+      <p style="font-size:.88rem;color:#b9a8d4;text-align:center;margin-bottom:4px">حلقه‌های درِ سنگی — از راست: حلقه‌ی یکم تا چهارم</p>
+      <div class="rings" id="rings"></div>
+      <div class="answer-row" style="justify-content:center">
+        <button class="btn btn-gold" onclick="checkRings()">چرخاندن کلیدِ سنگی</button>
+      </div>
+      <div class="feedback" id="fb-3"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="showHint(3)">💡 راهنمایی (۴− دقیقه)</button>
+    <div class="hint-box" id="hint-3">مختصات نیم‌نقشه را به همان ترتیبِ نوشته‌شده بخوان (با ← جهت ترتیب مشخص شده). رمزگشا باید خانه‌ها را به همان ترتیب روی نقشه‌اش لمس کند — اگر درست بزند، صورت فلکی روشن می‌شود و نام چهار برج را به ترتیب می‌گوید. حلقه‌ی یکم سمتِ راست است.</div>
+  </div>
+
+
+  <!-- فصل ۴: تالار آینه‌ها -->
+  <div class="stage" id="stage-4" style="display:none">
+    <h2 class="room-title">تالارِ آینه‌ها</h2>
+    <p class="room-desc">سه آینه‌ی قدی، که هیچ‌کدام تو را نشان نمی‌دهند... نوشته‌هایشان وارونه است و زیر آینه‌ی میانی، پنج شمع می‌سوزد. گوشه‌ی تالار، گرامافونی نیست — اما تکه‌ای از یک صفحه‌ی موسیقی روی زمین افتاده. رمزگشا دستگاهی برای نواختنش دارد...</p>
+    <div class="scene" id="scene-4" style="min-height:120px">
+      <div class="scene-bg" style="background:linear-gradient(180deg,#1c1322 0%,#0d0813 70%)"></div>
+      <button class="hotspot" style="top:18%;right:8%" onclick="openDetail('record')">💿<span class="tag">تکه‌صفحه</span></button>
+      <button class="hotspot" style="top:22%;left:10%" onclick="openDetail('frame')">🕸<span class="tag">قابِ خالی</span></button>
+    </div>
+    <div class="mirrors">
+      <div class="mirror"><span class="mtxt">سایه‌ها<br>دروغ<br>نمی‌گویند</span></div>
+      <div class="mirror" id="mirror-mid">
+        <span class="mtxt" id="mid-txt">او پشتِ<br>سرِ توست</span>
+        <div class="mcandles" id="mcandles"></div>
+        <div class="keypad" id="mid-keypad">
+          <p style="font-size:.78rem;color:#8fa8c4">قابِ شکسته عددی می‌خواهد:</p>
+          <div class="answer-row">
+            <input class="answer-input" id="in-mirror" inputmode="numeric" maxlength="3" placeholder="● ● ●" autocomplete="off" style="font-size:1rem;padding:8px">
+          </div>
+          <button class="btn btn-gold btn-sm" style="margin-top:8px" onclick="checkMirror()">گفتنِ عدد</button>
+        </div>
+      </div>
+      <div class="mirror"><span class="mtxt">نگاهش<br>نکن</span></div>
+    </div>
+    <div class="feedback" id="fb-m"></div>
+    <button class="btn btn-ghost btn-sm" onclick="showHint(4)">💡 راهنمایی (۴− دقیقه)</button>
+    <div class="hint-box" id="hint-4">برچسبِ تکه‌صفحه را برای رمزگشا بخوان؛ او باید «نواگردان» کنسولش را دقیقاً همان‌طور تنظیم کند و پیامِ پنهان را بشنود. پیام می‌گوید کدام شمع را خاموش کنی و عدد را چطور بخوانی. نوشته‌های آینه‌ها وارونه‌اند چون آینه‌اند — خودِ متن‌ها فقط برای ترساندن توست.</div>
+  </div>
+
+  <!-- فصل ۵: درِ نفرین -->
+  <div class="stage" id="stage-5" style="display:none">
+    <h2 class="room-title">درِ نفرین</h2>
+    <p class="room-desc">آخرین در، از سنگِ سیاه است و کتیبه‌ای با خطی ناشناخته بر آن. زیر کتیبه، صفحه‌کلیدی برای یک واژه و ساعتی برنجی با عقربه‌های آزاد. نشانه‌های روی وسایلت را فراموش نکن — دفترِ رمزگشا کامل نیست.</p>
+    <div class="detail-visual">
+      <p style="font-size:.85rem;color:#9a8cba;margin-bottom:6px">کتیبه — از راست به چپ:</p>
+      <div class="big">🜁 🜂 ⊕ ☽ ✶ ⌘</div>
+    </div>
+    <div class="answer-row">
+      <input class="answer-input" id="in-word" maxlength="8" placeholder="واژه‌ی کتیبه" autocomplete="off">
+      <button class="btn btn-gold" onclick="checkWord()">خواندن واژه</button>
+    </div>
+    <div class="feedback" id="fb-4w"></div>
+
+    <div class="card" id="clock-card" style="display:none">
+      <p style="font-size:.9rem;color:#8fe3b0;text-align:center">✓ واژه پذیرفته شد! سنگ می‌لرزد... حالا ساعتِ برنجی بیدار شده. رمزگشا باید بداند عقربه‌ها را کجا ببری.</p>
+      <div class="clock-set">
+        <div>
+          <div class="aclock">
+            <div class="ahand h" id="hand-h"></div>
+            <div class="ahand m" id="hand-m"></div>
+          </div>
+        </div>
+        <div class="tsetters">
+          <div class="tset"><button onclick="bumpTime('h',1)">▲</button><div class="num" id="t-h">۱۲</div><button onclick="bumpTime('h',-1)">▼</button><span class="rlabel">ساعت</span></div>
+          <div class="tset"><button onclick="bumpTime('m',5)">▲</button><div class="num" id="t-m">۰۰</div><button onclick="bumpTime('m',-5)">▼</button><span class="rlabel">دقیقه</span></div>
+        </div>
+      </div>
+      <div class="answer-row" style="justify-content:center">
+        <button class="btn btn-gold" onclick="checkClock()">کوبیدنِ در</button>
+      </div>
+      <div class="feedback" id="fb-4c"></div>
+    </div>
+
+    <div class="card" id="name-card" style="display:none">
+      <p style="font-size:.9rem;color:#8fe3b0;text-align:center">✓ عقربه‌ها بر لحظه‌ی نفرین ایستادند... اما در هنوز بسته است. صدایی از پشتِ سنگ: <b>«نامم را صدا بزن.»</b></p>
+      <div class="letters-bar" id="final-letters"></div>
+      <p style="font-size:.82rem;color:#9a8cba;text-align:center">حروفِ دستبندت درهم‌اند؛ رمزگشا شاید بداند بانو که بود...</p>
+      <div class="answer-row">
+        <input class="answer-input" id="in-name" maxlength="6" placeholder="نامِ بانو" autocomplete="off">
+        <button class="btn btn-gold" onclick="checkName()">صدا زدن</button>
+      </div>
+      <div class="feedback" id="fb-name"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="showHint(5)">💡 راهنمایی (۴− دقیقه)</button>
+    <div class="hint-box" id="hint-5">دو نشانه‌ی کتیبه در دفترِ رمزگشا نیست — اما روی کلید برنجی و پشتِ نیم‌نقشه‌ی خودت حک شده! وسایلت را از نوار پایین باز کن. برای ساعت، رمزگشا باید شعر آخر دفتر را بلند بخواند: «پنج خُرده مانده به نیمه‌شب»...</div>
+  </div>
+
+  <div class="letters-bar" id="letters-bar"></div>
+  <div class="inventory" id="inventory"></div>
+</section>
+
+<!-- ============ رمزگشا ============ -->
+<section class="screen" id="screen-p2">
+  <h1 class="title" style="font-size:1.9rem">کنسول رمزگشای خاندان ارغوان</h1>
+  <p class="subtitle">چهار دستگاه در اختیار توست؛ کاوشگر می‌گوید کِی و چگونه به کارشان بیندازی</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(0,this)">⚙ چرخ رمز</button>
+    <button class="tab-btn" onclick="openTab(1,this)">📡 موج‌یاب</button>
+    <button class="tab-btn" onclick="openTab(2,this)">✨ نقشه‌ی فلک</button>
+    <button class="tab-btn" onclick="openTab(3,this)">💿 نواگردان</button>
+    <button class="tab-btn" onclick="openTab(4,this)">📖 دفتر ناتمام</button>
+  </div>
+
+  <!-- چرخ رمز -->
+  <div class="panel active" id="panel-0">
+    <div class="card">
+      <p class="story" style="font-size:.9rem">چرخ برنجیِ کهنه‌ای با دو حلقه: حلقه‌ی بیرونی نمادها، حلقه‌ی درونی اعداد. حلقه‌ی درونی را بچرخان. اگر روی <b>هم‌ترازیِ درست</b> تثبیتش کنی، چرخ رازش را می‌گوید — اما هم‌ترازیِ درست را فقط کاوشگر جایی پیدا می‌کند.</p>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer">▼</div>
+        <div class="wheel" id="wheel-outer"></div>
+        <div class="wheel inner" id="wheel-inner"></div>
+      </div>
+      <div class="wheel-controls">
+        <button class="btn btn-ghost" onclick="spinWheel(-1)">⟲ چرخش</button>
+        <button class="btn btn-gold" onclick="lockWheel()">تثبیت چرخ</button>
+        <button class="btn btn-ghost" onclick="spinWheel(1)">چرخش ⟳</button>
+      </div>
+      <div class="align-readout" id="align-readout"></div>
+      <div class="secret-msg" id="wheel-secret">«آنچه بر دیوار شمرده‌اند، وارونه بخوان؛ شمارِ آخر، رقمِ نخست است.»</div>
+      <div class="feedback" id="fb-wheel"></div>
+    </div>
+  </div>
+
+  <!-- موج‌یاب -->
+  <div class="panel" id="panel-1">
+    <div class="card">
+      <p class="story" style="font-size:.9rem">گیرنده‌ای قدیمی که امواج عمارت را می‌گیرد. فقط روی بسامدهای خاصی چیزی شنیده می‌شود — کدام بسامدها؟ کاوشگر باید بگوید. صدا را روشن کن تا سوتِ موج را بشنوی.</p>
+      <div class="tuner">
+        <div class="freq-display"><span id="freq-val">500</span> Hz</div>
+        <input type="range" id="freq-slider" min="100" max="990" step="5" value="500" oninput="tuneFreq(this.value)">
+        <div style="display:flex;justify-content:center;margin-top:10px">
+          <button class="btn btn-ghost btn-sm" id="tone-btn" onclick="toggleTone()">🔊 پخش موج</button>
+        </div>
+        <div class="tuner-lines">
+          <p class="static-noise" id="static-line">٭٭٭ خِش‌خِشِ ایستا ٭٭٭</p>
+          <p class="tuner-line" id="line-440">📻 ۴۴۰ هرتز — صدایی زمزمه می‌کند: «کلیدِ ششم»</p>
+          <p class="tuner-line" id="line-550">📻 ۵۵۰ هرتز — صدایی زمزمه می‌کند: «کلیدِ هشتم»</p>
+          <p class="tuner-line" id="line-660">📻 ۶۶۰ هرتز — صدایی زمزمه می‌کند: «کلیدِ دوم»</p>
+          <p class="tuner-line" id="line-880">📻 ۸۸۰ هرتز — فقط خنده‌ای سرد... و سکوت.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نقشه فلک -->
+  <div class="panel" id="panel-2">
+    <div class="card">
+      <p class="story" style="font-size:.9rem">صفحه‌ای از آسمانِ شب با خانه‌های حرف‌وعدد. اگر ستاره‌ها را <b>به ترتیبِ درست</b> لمس کنی، صورتِ فلکیِ خاندان روشن می‌شود. ترتیب درست روی نیم‌نقشه‌ای است که در عمارت جا مانده...</p>
+      <div class="starmap">
+        <div class="smap-grid" id="smap"></div>
+        <div class="smap-status" id="smap-status">خانه‌ها را به ترتیب لمس کن (۴ خانه)</div>
+        <div style="text-align:center;margin-top:8px">
+          <button class="btn btn-ghost btn-sm" onclick="resetMap()">پاک کردن</button>
+        </div>
+        <div class="secret-msg" id="map-secret">✨ صورتِ فلکی روشن شد! برج‌ها به همین ترتیب: <b>عقرب — شیر — ماهی — ترازو</b></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- نواگردان -->
+  <div class="panel" id="panel-3">
+    <div class="card">
+      <p class="story" style="font-size:.9rem">دستگاهی برای نواختنِ صفحه‌های مردگان. سرعت و جهتِ چرخش را تنظیم کن و بنواز — اما تنظیمِ درست روی برچسبِ خودِ صفحه است، هرجا که افتاده باشد. تنظیمِ غلط فقط صدای جهنم می‌دهد.</p>
+      <div class="turntable">
+        <div class="tt-disc" id="tt-disc"></div>
+        <div class="tt-row">
+          <span style="color:#8d7fae;font-size:.85rem;align-self:center">سرعت:</span>
+          <button class="tt-opt" onclick="ttSpeed(33,this)">۳۳</button>
+          <button class="tt-opt" onclick="ttSpeed(45,this)">۴۵</button>
+          <button class="tt-opt" onclick="ttSpeed(78,this)">۷۸</button>
+        </div>
+        <div class="tt-row">
+          <span style="color:#8d7fae;font-size:.85rem;align-self:center">جهت:</span>
+          <button class="tt-opt on" id="tt-fwd" onclick="ttDir(false)">درست ⟳</button>
+          <button class="tt-opt" id="tt-rev" onclick="ttDir(true)">وارون ⟲</button>
+        </div>
+        <button class="btn btn-gold" style="margin-top:8px" onclick="ttPlay()">▶ نواختن</button>
+        <div class="tt-out" id="tt-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- دفتر -->
+  <div class="panel" id="panel-4">
+    <div class="book-shell">
+      <h3>دفترِ ناتمامِ خاندان</h3>
+      <p>صفحاتی از این دفتر در آتش سوخته است. آنچه مانده:</p>
+      <div class="frame">
+        <p style="text-align:center;font-weight:700;color:#6e4a23">نشانه‌های کتیبه‌ی زیرزمین</p>
+        <table class="cipher">
+          <tr><th>نشانه</th><td>⊕</td><td>☽</td><td>✶</td><td>⌘</td><td>◈</td><td>✠</td></tr>
+          <tr><th>حرف</th><td>ن</td><td>و</td><td>ش</td><td>ت</td><td>ق</td><td>ل</td></tr>
+        </table>
+        <p class="warning">⚠ دو نشانه‌ی نخستِ کتیبه در این دفتر نیست — گفته‌اند بر «کلید» و «نقشه» حک شده‌اند.</p>
+      </div>
+      <div class="frame">
+        <p style="text-align:center;font-weight:700;color:#6e4a23">واپسین سرود خاندان</p>
+        <p class="poem">
+          چون نامِ راستین بر در خوانده شد،<br>
+          عقربه‌ها را به لحظه‌ی نفرین ببر:<br>
+          <b>پنج خُرده مانده به نیمه‌شب</b> —<br>
+          آن دَم که چراغِ عمارت برای همیشه مُرد.
+        </p>
+      </div>
+
+      <div class="frame">
+        <p style="text-align:center;font-weight:700;color:#6e4a23">بانویِ عمارت</p>
+        <p class="poem">
+          او را به نامی صدا کنید که <b>نورِ شب</b> است؛<br>
+          حروفِ نامش بر دستبندِ کاوشگر پراکنده‌اند —<br>
+          درهم، چون خوابِ آشفته‌ی خاندان.
+        </p>
+      </div>
+      <p class="warning" style="margin-top:12px">⚠ هرچه در این دفتر است را بی‌پرسشِ کاوشگر لو نده؛ شاید هنوز به آن نرسیده باشد.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ پایان ============ -->
+<section class="screen" id="screen-win">
+  <div class="big-emoji">🌅🔓</div>
+  <h1 class="title" style="font-size:2.2rem">نفرین شکست!</h1>
+  <div class="card center">
+    <p class="story" style="text-align:center">درِ سنگی فرو می‌ریزد و نخستین نورِ سپیده به زیرزمین می‌تابد. خاندان ارغوان سرانجام آرام گرفت — به دستِ دو نفری که بلد بودند به هم گوش بدهند.</p>
+    <p class="result-time" id="win-time"></p>
+    <p style="color:#9a8cba;font-size:.9rem" id="win-hints"></p>
+    <button class="btn btn-gold" style="margin-top:12px" onclick="location.reload()">بازی دوباره</button>
+  </div>
+</section>
+
+<section class="screen" id="screen-lose">
+  <div class="big-emoji">🕯💨</div>
+  <h1 class="title" style="font-size:2.2rem">سپیده دمید... و در باز نشد</h1>
+  <div class="card center">
+    <p class="story" style="text-align:center">۹۰ دقیقه تمام شد و چیزی در تاریکی آرام خندید... عمارت یک سالِ دیگر صبر می‌کند. شما هم تمرین کنید!</p>
+    <button class="btn btn-gold" style="margin-top:12px" onclick="location.reload()">تلاش دوباره</button>
+  </div>
+</section>
+
+<div class="vignette"></div>
+<div class="blackout" id="blackout"><span class="whisper" id="whisper-txt"></span></div>
+<div class="curse-toast" id="curse-toast"></div>
+<button class="sound-toggle" id="snd" onclick="soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇';if(!soundOn&&toneOsc)toggleTone();">🔊</button>
+
+<!-- مودال جزئیات اشیا -->
+<div class="modal-back" id="detail-back" onclick="if(event.target===this)closeDetail()">
+  <div class="card modal" style="position:relative">
+    <button class="close-x" onclick="closeDetail()">✕</button>
+    <h3 id="detail-title"></h3>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<!-- مودال موفقیت فصل -->
+<div class="modal-back" id="modal">
+  <div class="card modal center">
+    <div class="big-emoji" style="font-size:2.8rem">🔓</div>
+    <h2 style="color:var(--brass);font-family:'Gulzar',serif;font-size:1.5rem;line-height:2.2" id="modal-title"></h2>
+    <p style="color:#ded2ef;font-size:.95rem" id="modal-text"></p>
+    <button class="btn btn-gold" style="margin-top:12px" onclick="nextStage()">ادامه‌ی راه ←</button>
+  </div>
+</div>
+
+<script>
+/* ================= ابزار ================= */
+const $ = id => document.getElementById(id);
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const toFa = n => String(n).replace(/\d/g,d=>FA[d]);
+const normalize = s => String(s||'').trim()
+  .replace(/[۰-۹]/g,d=>FA.indexOf(d))
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/ي/g,'ی').replace(/ك/g,'ک')
+  .replace(/[\s\u200c\u200f\u200e\-ـ]/g,'');
+
+/* ================= صدا ================= */
+let actx=null, soundOn=true;
+const AC=()=> actx || (actx=new (window.AudioContext||window.webkitAudioContext)());
+function tone(freq,dur=.3,type='sine',vol=.14,when=0){
+  if(!soundOn) return;
+  try{
+    const ctx=AC(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.value=freq;
+    const t=ctx.currentTime+when;
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur);
+  }catch(e){}
+}
+const sClick=()=>tone(620,.07,'square',.05);
+const sErr=()=>{tone(160,.25,'sawtooth',.09);tone(120,.3,'sawtooth',.07,.08)};
+const sChime=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.5,'sine',.12,i*.12))};
+const sFound=()=>{tone(880,.18,'triangle',.1);tone(1175,.25,'triangle',.1,.1)};
+
+
+/* ================= وحشت ================= */
+function noiseBurst(dur=.5,vol=.08,freq=900){
+  if(!soundOn)return;
+  try{
+    const ctx=AC(),len=ctx.sampleRate*dur,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const src=ctx.createBufferSource();src.buffer=buf;
+    const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=freq;
+    const g=ctx.createGain();g.gain.value=vol;
+    src.connect(f);f.connect(g);g.connect(ctx.destination);src.start();
+  }catch(e){}
+}
+const sWhisper=()=>{noiseBurst(.9,.07,500);tone(92,1.1,'sine',.05)};
+const sCreak=()=>{tone(180,.7,'sawtooth',.025);tone(170,.8,'sawtooth',.02,.15)};
+let droneNodes=null;
+function startDrone(){
+  if(droneNodes||!soundOn)return;
+  try{
+    const ctx=AC(),g=ctx.createGain();g.gain.value=.028;
+    const o1=ctx.createOscillator(),o2=ctx.createOscillator();
+    o1.frequency.value=52;o2.frequency.value=55.5;o1.type=o2.type='sine';
+    o1.connect(g);o2.connect(g);g.connect(ctx.destination);o1.start();o2.start();
+    droneNodes=[o1,o2,g];
+  }catch(e){}
+}
+const WHISPERS=['...اینجاست...','...پشتِ سرت...','...نرو...','...مهمانِ من باش...','...صدایم را می‌شنوی؟...','...چراغ را خاموش کن...'];
+let hauntTimer=null;
+function hauntLoop(){
+  hauntTimer=setTimeout(()=>{
+    const r=Math.random();
+    if(r<.4)doBlackout();
+    else if(r<.7)doGhost();
+    else doGlitch();
+    hauntLoop();
+  }, 55000+Math.random()*55000);
+}
+function doBlackout(){
+  sWhisper();
+  $('whisper-txt').textContent=WHISPERS[Math.floor(Math.random()*WHISPERS.length)];
+  $('blackout').classList.add('show');
+  setTimeout(()=>$('blackout').classList.remove('show'),1900);
+}
+function doGhost(){
+  const sc=document.querySelector('.stage:not([style*="none"]) .scene')||$('screen-p1');
+  const g=document.createElement('span');g.className='ghost show';g.textContent='👤';
+  g.style.top=(15+Math.random()*55)+'%';g.style.right=(10+Math.random()*70)+'%';
+  if(sc.style)g.style.position=sc.classList&&sc.classList.contains('scene')?'absolute':'fixed';
+  sc.appendChild(g);sCreak();
+  setTimeout(()=>g.remove(),900);
+}
+function doGlitch(){const t=$('timer');t.classList.add('glitch');sCreak();setTimeout(()=>t.classList.remove('glitch'),1300);}
+function cursePenalty(msg){
+  timeLeft=Math.max(1,timeLeft-60);renderTimer();
+  sErr();noiseBurst(.4,.06,400);
+  const t=$('curse-toast');
+  t.textContent='🩸 نفرین! یک دقیقه از عمرتان رفت — '+(msg||'');
+  t.classList.add('show');doGlitch();
+  clearTimeout(cursePenalty._t);
+  cursePenalty._t=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ================= وضعیت ================= */
+const STAGES=5;
+const STAGE_NAMES=['زیرزمینِ تاریک','تالار نوا','اتاقِ فلک','تالارِ آینه‌ها','درِ نفرین'];
+const LETTER_REWARDS={1:'ب',2:'ت',3:'ا',4:'ه'};
+let letters=[];
+let stage=1, hintsUsed=0, timeLeft=90*60, timerId=null, startTime=null;
+let inv=[]; // 'key','map'
+let dial=[0,0,0];
+const DIAL_ANS='274';
+let pianoSeq=[]; const PIANO_ANS=[6,8,2];
+const ZODIAC=['حمل','ثور','جوزا','خرچنگ','شیر','سنبله','ترازو','عقرب','قوس','جدی','دلو','ماهی'];
+let rings=[0,0,0,0]; const RING_ANS=['عقرب','شیر','ماهی','ترازو'];
+let clockH=12, clockM=0;
+
+/* ================= نقش‌ها ================= */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);}
+function startP1(){
+  show('screen-p1');renderProgress();buildPiano();buildRings();buildCandles();
+  startTime=Date.now();timerId=setInterval(tick,1000);
+  initFlash();startDrone();hauntLoop();
+}
+function startP2(){show('screen-p2');buildWheel();buildMap();}
+
+/* ================= تایمر ================= */
+function tick(){
+  timeLeft--;renderTimer();
+  if(timeLeft<=0){clearInterval(timerId);show('screen-lose');}
+}
+function renderTimer(){
+  const m=Math.max(0,Math.floor(timeLeft/60)),s=Math.max(0,timeLeft%60),el=$('timer');
+  el.textContent=toFa(String(m).padStart(2,'0'))+':'+toFa(String(s).padStart(2,'0'));
+  el.classList.toggle('danger',timeLeft<=300);
+}
+function showHint(n){
+  const box=$('hint-'+n);
+  if(box.style.display==='block')return;
+  box.style.display='block';hintsUsed++;
+  timeLeft=Math.max(1,timeLeft-240);renderTimer();
+}
+
+/* ================= پیشرفت ================= */
+function renderProgress(){
+  const p=$('progress');p.innerHTML='';
+  for(let i=1;i<=STAGES;i++){
+    const d=document.createElement('span');
+    d.className='dot'+(i<stage?' done':i===stage?' current':'');
+    p.appendChild(d);
+  }
+  $('hud-stage').textContent=STAGE_NAMES[stage-1];
+}
+
+/* ================= چراغ‌قوه ================= */
+function initFlash(){
+  const sc=$('scene-1'),dark=$('dark-1');
+  const move=e=>{
+    const r=sc.getBoundingClientRect();
+    const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const y=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    dark.style.setProperty('--lx',x+'px');dark.style.setProperty('--ly',y+'px');
+  };
+  sc.addEventListener('pointermove',move);
+  sc.addEventListener('touchmove',move,{passive:true});
+}
+
+/* ================= اشیای صحنه ================= */
+const DETAILS={
+  painting:{t:'تابلوِ بانوی ارغوان',h:`<div class="detail-visual"><p>چشمان بانو انگار دنبالت می‌کنند. تابلو را کنار می‌زنی؛ پشتش با ناخن خراشیده‌اند:</p><p class="big" style="font-size:1.1rem;letter-spacing:1px">«بسامدِ چهارم دروغ می‌گوید»</p></div>`},
+  candle:{t:'شمعدانِ نقره',h:`<div class="detail-visual"><p>زیرش را می‌گردی، داخلش را می‌گردی... فقط مومِ آب‌شده و بوی دودِ کهنه. وقتت را اینجا تلف نکن.</p></div>`},
+  rug:{t:'فرشِ کهنه',h:`<div class="detail-visual"><p>فرش را کنار می‌زنی. روی سنگِ کف، با گچ نوشته‌اند:</p><p class="big" style="font-size:1.25rem">«قرصِ ماه را به خانه‌ی هفتم ببر»</p><p style="font-size:.82rem;color:#9a8cba;margin-top:8px">انگار دستورِ تنظیمِ دستگاهی است...</p></div>`},
+  wall:{t:'دیوارِ خراشیده',h:`<div class="detail-visual"><p>کسی با چیزی تیز، شمارش‌هایی بر دیوار کنده — سه دسته خط، از راست به چپ:</p><p class="scratch">||||&nbsp;&nbsp;&nbsp;|||||||&nbsp;&nbsp;&nbsp;||</p><p style="font-size:.82rem;color:#9a8cba;margin-top:8px">۴ خط، بعد ۷ خط، بعد ۲ خط</p></div>`},
+  rat:{t:'موشِ زیرزمین',h:`<div class="detail-visual"><p>جیغ می‌کشد و در تاریکی می‌گریزد! 🐀 قلبت ریخت اما... چیزی دستگیرت نشد.</p></div>`},
+  chest:{t:'صندوقِ سه‌چرخه',h:''},
+  door1:{t:'درِ آهنی',h:''},
+  plaque:{t:'پلاکِ برنجی',h:`<div class="detail-visual"><p>با خطی خوش حک شده:</p><p class="big" style="font-size:1.2rem;letter-spacing:1px">«بسامدِ نخست: چهل‌وچهار، ده‌برابر.<br>بسامدِ دوم: دوبرابرِ سیصدوسی.<br>بسامدِ سوم: نیمی از هزار و یکصد.<br>از بم به زیر بنواز.»</p></div>`},
+  gramophone:{t:'گرامافون',h:`<div class="detail-visual"><p>صفحه‌اش شکسته است. روی برچسبِ رنگ‌ورورفته‌اش فقط می‌خوانی: <b>«برای بانو — در ۸۸۰»</b></p></div>`},
+  record:{t:'تکه‌صفحه‌ی گرامافون',h:`<div class="detail-visual"><p>نیمی از یک صفحه‌ی سیاه. برچسبش هنوز خواناست:</p><p class="big" style="font-size:1.2rem">«۷۸ — وارونه بنواز<br>وگرنه او بیدار می‌شود»</p></div>`},
+  frame:{t:'قابِ خالی',h:`<div class="detail-visual"><p>قابِ عکسی خالی و خاک‌گرفته. پشتش نوشته: «خانواده — تابستانِ ۱۳۱۲». عکس را کسی... یا چیزی... برداشته. چیز دیگری اینجا نیست.</p></div>`},
+  sheet:{t:'نُتِ نیم‌سوخته',h:`<div class="detail-visual"><p>کاغذِ نُتی که آتش گرفته. فقط این مانده:</p><p class="big" style="font-size:1.3rem">۲ ... ۸ ... ۶</p><p style="font-size:.82rem;color:#9a8cba;margin-top:8px">ترتیبش سوخته است؛ این اعداد به چه دردی می‌خورند وقتی ترتیب نداری؟</p></div>`},
+};
+function openDetail(key){
+  sClick();
+  const d=DETAILS[key];
+  $('detail-title').textContent=d.t;
+  if(key==='chest'){renderChest();}
+  else if(key==='door1'){renderDoor();}
+  else{$('detail-body').innerHTML=d.h;}
+  $('detail-back').classList.add('show');
+}
+function closeDetail(){$('detail-back').classList.remove('show');}
+
+/* ---- صندوق با قفل چرخان ---- */
+function renderChest(){
+  if(inv.includes('key')){
+    $('detail-body').innerHTML=`<div class="detail-visual"><p>صندوق خالی است؛ هرچه داشت برداشته‌ای.</p></div>`;return;
+  }
+  $('detail-body').innerHTML=`
+    <div class="detail-visual"><p>صندوقی چوبی با سه چرخ‌دندانه‌ی عددی. عددها را بچرخان:</p></div>
+    <div class="dial-lock">${[0,1,2].map(i=>`
+      <div class="dial">
+        <button onclick="bumpDial(${i},1)">▲</button>
+        <div class="num" id="dial-${i}">${toFa(dial[i])}</div>
+        <button onclick="bumpDial(${i},-1)">▼</button>
+      </div>`).join('')}
+    </div>
+    <div style="text-align:center"><button class="btn btn-gold" onclick="tryChest()">کشیدنِ چفت</button></div>
+    <div class="feedback" id="fb-chest"></div>`;
+}
+function bumpDial(i,d){sClick();dial[i]=(dial[i]+d+10)%10;$('dial-'+i).textContent=toFa(dial[i]);}
+function tryChest(){
+  if(dial.join('')===DIAL_ANS){
+    sChime();
+    inv.push('key','map');renderInv(true);
+    $('detail-body').innerHTML=`<div class="detail-visual"><p style="color:#8fe3b0;font-weight:700">✓ چفت با صدای خشکی باز شد!</p><p>درونش: <b>کلیدِ برنجی</b> 🗝 و <b>نیم‌نقشه‌ای کهنه</b> 🗺 — به وسایلت اضافه شد (نوار پایین صفحه). هر دو را خوب وارسی کن!</p></div>`;
+    $('door-1').style.display='block';
+  }else{
+    cursePenalty('چفت تکان نخورد.');
+    const fb=$('fb-chest');fb.textContent='✖ چفت تکان نخورد.';fb.className='feedback bad';
+  }
+}
+function renderDoor(){
+  $('detail-body').innerHTML=inv.includes('key')
+    ? `<div class="detail-visual"><p>قفلِ در با کلیدِ برنجی هم‌خوان است...</p></div><div style="text-align:center"><button class="btn btn-gold" onclick="closeDetail();stageSolved(1)">گشودن با کلیدِ برنجی</button></div>`
+    : `<div class="detail-visual"><p>دری آهنی و قفل‌شده. سوراخِ کلیدش برنجی است — کلیدش باید همین حوالی باشد.</p></div>`;
+}
+
+/* ---- اینونتوری ---- */
+const INV_DETAILS={
+  key:{label:'🗝 کلیدِ برنجی',t:'کلیدِ برنجی',h:`<div class="detail-visual"><p>کلیدی سنگین. روی دسته‌اش، ریز حک شده:</p><p class="big">🜂 = ر</p><p style="font-size:.82rem;color:#9a8cba;margin-top:6px">شاید جایی این نشانه را ببینی...</p></div>`},
+  map:{label:'🗺 نیم‌نقشه',t:'نیم‌نقشه‌ی فلک',h:`<div class="detail-visual"><p>نیمی از نقشه‌ای آسمانی. با جوهرِ سرخ، به ترتیب نوشته:</p><p class="big" style="font-size:1.3rem">د۲ ← ب۴ ← الف۱ ← ج۳</p><p>و پشتِ کاغذ:</p><p class="big">🜁 = س</p></div>`},
+};
+function renderInv(isNew){
+  const bar=$('inventory');bar.innerHTML='';
+  inv.forEach(k=>{
+    const b=document.createElement('button');
+    b.className='inv-item'+(isNew?' inv-new':'');
+    b.textContent=INV_DETAILS[k].label;
+    b.onclick=()=>{ $('detail-title').textContent=INV_DETAILS[k].t; $('detail-body').innerHTML=INV_DETAILS[k].h; $('detail-back').classList.add('show'); sClick(); };
+    bar.appendChild(b);
+  });
+  if(isNew)sFound();
+}
+
+/* ================= فصل ۲: پیانو ================= */
+const NOTE_FREQ=[262,294,330,349,392,440,494,523];
+function buildPiano(){
+  const p=$('piano');p.innerHTML='';
+  for(let i=1;i<=8;i++){
+    const k=document.createElement('button');
+    k.className='pkey';k.textContent=toFa(i);
+    k.onclick=()=>playKey(i,k);
+    p.appendChild(k);
+  }
+}
+function playKey(i,el){
+  tone(NOTE_FREQ[i-1],.45,'triangle',.16);
+  el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),250);
+  if(stage!==2)return;
+  pianoSeq.push(i);
+  $('piano-seq').textContent=pianoSeq.map(()=>'♪').join(' ');
+  const idx=pianoSeq.length-1;
+  if(pianoSeq[idx]!==PIANO_ANS[idx]){
+    pianoSeq=[];cursePenalty('نوا ناکوک شد.');
+    const fb=$('fb-2');fb.textContent='✖ نوا ناکوک شد؛ سیم‌ها از اول.';fb.className='feedback bad';
+    setTimeout(()=>{$('piano-seq').textContent='';},600);
+    return;
+  }
+  $('fb-2').textContent='';
+  if(pianoSeq.length===PIANO_ANS.length)stageSolved(2);
+}
+
+/* ================= فصل ۳: حلقه‌ها ================= */
+function buildRings(){
+  const w=$('rings');w.innerHTML='';
+  for(let i=0;i<4;i++){
+    const d=document.createElement('div');d.className='ring';
+    d.innerHTML=`<div class="face" id="ring-${i}">${ZODIAC[0]}</div>
+      <div class="rbtns"><button onclick="spinRing(${i},1)">▶</button><button onclick="spinRing(${i},-1)">◀</button></div>
+      <span class="rlabel">حلقه‌ی ${['یکم','دوم','سوم','چهارم'][i]}</span>`;
+    w.appendChild(d);
+  }
+}
+function spinRing(i,d){sClick();rings[i]=(rings[i]+d+12)%12;$('ring-'+i).textContent=ZODIAC[rings[i]];}
+function checkRings(){
+  const cur=rings.map(r=>ZODIAC[r]);
+  if(RING_ANS.every((z,i)=>z===cur[i])){stageSolved(3);}
+  else{cursePenalty('ترکیبِ سنگ غلط بود.');const fb=$('fb-3');fb.textContent='✖ سنگ غرید اما نچرخید. ترکیب اشتباه است.';fb.className='feedback bad';}
+}
+
+/* ================= فصل ۴ ================= */
+function checkWord(){
+  const v=normalize($('in-word').value);
+  if(v===normalize('سرنوشت')){
+    sChime();
+    if(!checkWord._done){checkWord._done=1;letters.push('م');renderLetters();}
+    $('fb-4w').textContent='';$('clock-card').style.display='block';
+    $('clock-card').scrollIntoView({behavior:'smooth'});
+  }else{
+    cursePenalty('واژه غلط بود.');const fb=$('fb-4w');fb.textContent='✖ سنگ سرد ماند. واژه این نیست.';fb.className='feedback bad';
+  }
+}
+function bumpTime(t,d){
+  sClick();
+  if(t==='h'){clockH=((clockH-1+d+12)%12)+1;$('t-h').textContent=toFa(clockH);}
+  else{clockM=(clockM+d+60)%60;$('t-m').textContent=toFa(String(clockM).padStart(2,'0'));}
+  $('hand-h').style.transform=`rotate(${(clockH%12)*30+clockM*.5}deg)`;
+  $('hand-m').style.transform=`rotate(${clockM*6}deg)`;
+}
+function checkClock(){
+  if(clockH===11&&clockM===55){
+    sChime();noiseBurst(.7,.06,300);
+    $('fb-4c').textContent='';
+    $('name-card').style.display='block';renderLetters();
+    $('name-card').scrollIntoView({behavior:'smooth'});
+  }else{
+    cursePenalty('لحظه‌ی نفرین این نیست.');const fb=$('fb-4c');fb.textContent='✖ در نلرزید. این لحظه‌ی نفرین نیست.';fb.className='feedback bad';
+  }
+}
+
+
+/* ================= فصل ۴: آینه‌ها ================= */
+let candles=[true,true,true,true,true],mirrorDone=false;
+function buildCandles(){
+  const w=$('mcandles');w.innerHTML='';
+  candles.forEach((on,i)=>{
+    const b=document.createElement('button');
+    b.className='mcandle'+(on?'':' off');b.textContent='🕯';
+    b.onclick=()=>snuffCandle(i);
+    w.appendChild(b);
+  });
+}
+function snuffCandle(i){
+  if(mirrorDone)return;
+  if(i===2){
+    candles[2]=false;buildCandles();mirrorDone=true;
+    sFound();noiseBurst(.6,.05,300);
+    $('mirror-mid').classList.add('cracked');
+    $('mid-txt').innerHTML='ترک خورد...';
+    $('mid-keypad').classList.add('show');
+  }else{
+    candles=[true,true,true,true,true];buildCandles();
+    cursePenalty('شمعِ اشتباه! شعله‌ها دوباره جان گرفتند.');
+    const fb=$('fb-m');fb.textContent='✖ آینه لرزید و شمع‌ها دوباره روشن شدند.';fb.className='feedback bad';
+  }
+}
+function checkMirror(){
+  const v=normalize($('in-mirror').value);
+  if(v==='925'){stageSolved(4);}
+  else{cursePenalty('عددِ آینه غلط بود.');const fb=$('fb-m');fb.textContent='✖ قاب سرد ماند.';fb.className='feedback bad';}
+}
+
+/* ================= کنسول: نواگردان ================= */
+let ttS=null,ttRev=false;
+function ttSpeed(v,btn){
+  sClick();ttS=v;
+  btn.parentElement.querySelectorAll('.tt-opt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+function ttDir(rev){
+  sClick();ttRev=rev;
+  $('tt-fwd').classList.toggle('on',!rev);
+  $('tt-rev').classList.toggle('on',rev);
+}
+function ttPlay(){
+  const d=$('tt-disc');
+  d.classList.remove('spin','rev');void d.offsetWidth;
+  d.classList.add('spin');if(ttRev)d.classList.add('rev');
+  const out=$('tt-out');
+  if(ttS===78&&ttRev){
+    sChime();noiseBurst(.5,.04,250);
+    out.innerHTML='🔊 صدایی واضح، انگار از تهِ چاه:<br><b>«شمعِ سوم آینه‌ی میانی را بکُش...<br>و عددِ ۵۲۹ را وارونه بر قاب بخوان.»</b>';
+  }else if(ttS===null){
+    out.innerHTML='<span class="tt-garble">سرعتی انتخاب نشده است.</span>';
+  }else{
+    sWhisper();
+    const garbles=['ءء...شش...مم...عـ...ـع...','...نُهْهْهْ...دو...پـَنـ...','(صدای خنده‌ای کشدار و وارونه)','...خِرِرِرِخ... چیزی پشتِ صداست...'];
+    out.innerHTML='<span class="tt-garble">'+garbles[Math.floor(Math.random()*garbles.length)]+'</span>';
+  }
+  setTimeout(()=>d.classList.remove('spin','rev'),2600);
+}
+
+
+function checkName(){
+  const v=normalize($('in-name').value);
+  if(v===normalize('مهتاب')){
+    clearInterval(timerId);clearTimeout(hauntTimer);
+    const spent=Math.round((Date.now()-startTime)/1000),m=Math.floor(spent/60),s=spent%60;
+    $('win-time').textContent='⏱ زمان شما: '+toFa(m)+' دقیقه و '+toFa(s)+' ثانیه';
+    $('win-hints').textContent=hintsUsed?('با '+toFa(hintsUsed)+' راهنمایی'):'بدون هیچ راهنمایی! شما یک تیمِ واقعی هستید 👏';
+    sChime();show('screen-win');
+  }else{
+    cursePenalty('این نامِ او نیست...');
+    const fb=$('fb-name');fb.textContent='✖ صدایی خندید: «نه... این نامِ من نیست.»';fb.className='feedback bad';
+  }
+}
+
+/* ================= گذر فصل ================= */
+const STAGE_MSG={
+  1:['درِ آهنی باز شد','لولاها زوزه می‌کشند و راهرویی به تالارِ نوا پیداست. وسایلت را گم نکن — هنوز کارشان تمام نشده.'],
+  2:['دیوار چرخید!','با آخرین نُت، قفسه‌ی پشتِ پیانو می‌چرخد و اتاقی با سقفِ آسمان‌نگار پدیدار می‌شود.'],
+  3:['درِ سنگی گشوده شد','چهار حلقه هم‌زمان چرخیدند و سنگ کنار رفت... و پشتش، تالاری که آینه‌هایش تو را نشان نمی‌دهند.'],
+  4:['آینه فرو ریخت','قابِ شکسته عدد را پذیرفت و آینه‌ی میانی هزار تکه شد. پشتِ آن، پلکانی به پایین... به درِ نفرین.'],
+};
+function renderLetters(){
+  const bar=$('letters-bar');
+  bar.innerHTML=letters.length?('دستبندِ حروف: '+letters.map(l=>`<span class="glyph">${l}</span>`).join('')):'';
+  const fl=$('final-letters');
+  if(fl)fl.innerHTML=letters.map(l=>`<span class="glyph">${l}</span>`).join('');
+}
+function stageSolved(n){
+  sChime();
+  if(LETTER_REWARDS[n]&&!stageSolved['_'+n]){stageSolved['_'+n]=1;letters.push(LETTER_REWARDS[n]);renderLetters();}
+  $('modal-title').textContent=STAGE_MSG[n][0];
+  $('modal-text').textContent=STAGE_MSG[n][1]+(LETTER_REWARDS[n]?' حرفِ «'+LETTER_REWARDS[n]+'» بر دستبندت نقش بست.':'');
+  $('modal').classList.add('show');
+}
+function nextStage(){
+  $('modal').classList.remove('show');
+  $('stage-'+stage).style.display='none';
+  stage++;
+  $('stage-'+stage).style.display='block';
+  renderProgress();window.scrollTo(0,0);
+}
+
+/* ================= کنسول: چرخ رمز ================= */
+const WSYM=['🌙','☀️','⭐','👁','🗝','🕯','🌹','🐍','🦉','🌊','🔥','🌿'];
+let wheelRot=0;
+function buildWheel(){
+  if($('wheel-outer').children.length)return;
+  WSYM.forEach((s,i)=>{
+    const sp=document.createElement('span');
+    sp.style.transform=`rotate(${i*30}deg)`;sp.textContent=s;
+    $('wheel-outer').appendChild(sp);
+  });
+  for(let n=1;n<=12;n++){
+    const sp=document.createElement('span');
+    sp.style.transform=`rotate(${(n-1)*30}deg)`;sp.textContent=toFa(n);
+    $('wheel-inner').appendChild(sp);
+  }
+  readWheel();
+}
+function spinWheel(d){
+  sClick();wheelRot=(wheelRot+d+12)%12;
+  $('wheel-inner').style.transform=`rotate(${wheelRot*30}deg)`;
+  readWheel();
+  $('wheel-secret').classList.remove('show');
+}
+function alignedNum(){return ((12-wheelRot)%12)+1;}
+function readWheel(){
+  $('align-readout').innerHTML='هم‌ترازیِ کنونی: 🌙 روبه‌رویِ عدد <b style="color:var(--brass)">'+toFa(alignedNum())+'</b>';
+}
+function lockWheel(){
+  if(alignedNum()===7){
+    sChime();$('wheel-secret').classList.add('show');$('fb-wheel').textContent='';
+  }else{
+    sErr();$('wheel-secret').classList.remove('show');
+    const fb=$('fb-wheel');fb.textContent='چرخ لرزید و درجا برگشت... هم‌ترازی درست نیست.';fb.className='feedback bad';
+  }
+}
+
+/* ================= کنسول: موج‌یاب ================= */
+let toneOsc=null;
+function tuneFreq(v){
+  $('freq-val').textContent=v;
+  if(toneOsc)toneOsc.frequency.setValueAtTime(v,AC().currentTime);
+  ['440','550','660','880'].forEach(f=>{
+    $('line-'+f).classList.toggle('show',String(v)===f);
+  });
+  $('static-line').style.display=['440','550','660','880'].includes(String(v))?'none':'block';
+}
+function toggleTone(){
+  const ctx=AC();
+  if(toneOsc){toneOsc.stop();toneOsc=null;$('tone-btn').textContent='🔊 پخش موج';return;}
+  toneOsc=ctx.createOscillator();
+  const g=ctx.createGain();g.gain.value=.06;
+  toneOsc.frequency.value=$('freq-slider').value;toneOsc.type='sine';
+  toneOsc.connect(g);g.connect(ctx.destination);toneOsc.start();
+  $('tone-btn').textContent='🔇 قطع موج';
+}
+
+/* ================= کنسول: نقشه فلک ================= */
+const ROWS=['الف','ب','ج','د'];
+const STAR_CELLS=['د2','ب4','الف1','ج3','الف3','ب1','ج1','د4','ب3'];
+const MAP_ANS=['د2','ب4','الف1','ج3'];
+let mapSel=[];
+function buildMap(){
+  const g=$('smap');
+  if(g.children.length)return;
+  g.appendChild(cell('','lbl'));
+  for(let c=1;c<=4;c++)g.appendChild(cell(toFa(c),'lbl'));
+  ROWS.forEach(r=>{
+    g.appendChild(cell(r,'lbl'));
+    for(let c=1;c<=4;c++){
+      const id=r+c;
+      const el=cell(STAR_CELLS.includes(id)?'✦':'·','');
+      el.dataset.id=id;
+      el.onclick=()=>pickCell(id,el);
+      g.appendChild(el);
+    }
+  });
+}
+function cell(txt,cls){
+  const b=document.createElement('button');
+  b.className='smap-cell '+cls;b.innerHTML=txt;
+  if(cls==='lbl')b.disabled=true;
+  return b;
+}
+function pickCell(id,el){
+  if(mapSel.find(s=>s.id===id))return;
+  sClick();
+  mapSel.push({id,el});
+  el.classList.add('sel');
+  el.insertAdjacentHTML('beforeend','<span class="ord">'+toFa(mapSel.length)+'</span>');
+  if(mapSel.length===4){
+    if(MAP_ANS.every((a,i)=>a===mapSel[i].id)){
+      sChime();$('map-secret').classList.add('show');
+      $('smap-status').textContent='';
+    }else{
+      sErr();
+      $('smap-status').textContent='✖ آسمان تاریک ماند... ترتیب یا خانه‌ها اشتباه بود.';
+      setTimeout(resetMap,900);
+    }
+  }else{
+    $('smap-status').textContent='خانه‌ی '+toFa(mapSel.length)+' از ۴ ثبت شد';
+  }
+}
+function resetMap(){
+  mapSel.forEach(s=>{s.el.classList.remove('sel');const o=s.el.querySelector('.ord');if(o)o.remove();});
+  mapSel=[];
+  $('map-secret').classList.remove('show');
+  $('smap-status').textContent='خانه‌ها را به ترتیب لمس کن (۴ خانه)';
+}
+
+/* ================= تب‌ها ================= */
+function openTab(i,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  $('panel-'+i).classList.add('active');
+  sClick();
+}
+
+/* اینتر روی واژه */
+document.addEventListener('DOMContentLoaded',()=>{
+  $('in-word').addEventListener('keydown',e=>{if(e.key==='Enter')checkWord();});
+  $('in-name').addEventListener('keydown',e=>{if(e.key==='Enter')checkName();});
+  $('in-mirror').addEventListener('keydown',e=>{if(e.key==='Enter')checkMirror();});
+});
+</script>
+</body>
+</html>
